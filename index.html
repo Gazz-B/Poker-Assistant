@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texas Hold'em Pot Odds Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Texas Hold'em Calculator</p>
+      <h1>Pot Odds and Hand Equity</h1>
+      <p>
+        Enter the current pot, the amount you need to call, and your outs to
+        compare the price of the call against your chance to improve.
+      </p>
+    </section>
+
+    <section class="panel calculator" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Hand Details</h2>
+      <form id="odds-form" novalidate>
+        <label for="pot-total">
+          Current pot total
+          <input id="pot-total" name="potTotal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 100" required>
+        </label>
+
+        <label for="call-amount">
+          Amount needed to call
+          <input id="call-amount" name="callAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 25" required>
+        </label>
+
+        <label for="outs">
+          Number of outs
+          <input id="outs" name="outs" type="number" min="0" max="47" step="1" inputmode="numeric" placeholder="e.g. 9" required>
+        </label>
+
+        <p id="form-error" class="error" role="alert" aria-live="polite"></p>
+
+        <button type="submit">Calculate odds</button>
+      </form>
+    </section>
+
+    <section class="results-grid" aria-label="Calculation results">
+      <article class="result-card">
+        <span>Pot odds</span>
+        <strong id="pot-odds">--</strong>
+        <p>The minimum equity needed for calling to break even.</p>
+      </article>
+
+      <article class="result-card equity-card" id="turn-river-card">
+        <span>Turn and river equity</span>
+        <strong id="turn-river-equity">--</strong>
+        <div class="decision" id="turn-river-decision">Decision appears after calculation.</div>
+        <p>Your chance to hit at least one out across both remaining cards.</p>
+      </article>
+
+      <article class="result-card equity-card" id="turn-card">
+        <span>Turn only equity</span>
+        <strong id="turn-equity">--</strong>
+        <div class="decision" id="turn-decision">Decision appears after calculation.</div>
+        <p>Your chance to hit an out on the next card with 47 unseen cards.</p>
+      </article>
+
+      <article class="result-card equity-card" id="river-card">
+        <span>River only equity</span>
+        <strong id="river-equity">--</strong>
+        <div class="decision" id="river-decision">Decision appears after calculation.</div>
+        <p>Your chance to hit an out on the river with 46 unseen cards.</p>
+      </article>
+    </section>
+
+    <section class="reference-grid" aria-label="Poker reference tables">
+      <article class="panel reference-panel">
+        <h2>Equity Needed To Call</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Opponent's bet size as % of pot</th>
+                <th>Equity to call</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>25.00%</td><td>16.00%</td></tr>
+              <tr><td>33.00%</td><td>20.00%</td></tr>
+              <tr><td>50.00%</td><td>25.00%</td></tr>
+              <tr><td>66.00%</td><td>28.00%</td></tr>
+              <tr><td>75.00%</td><td>30.00%</td></tr>
+              <tr><td>100.00%</td><td>33.00%</td></tr>
+              <tr><td>150.00%</td><td>37.50%</td></tr>
+              <tr><td>200.00%</td><td>40.00%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reference-note">
+          If equity % is greater than pot odds %, you call<br>
+          If equity % is less than pot odds %, you fold
+        </p>
+      </article>
+
+      <article class="panel reference-panel">
+        <h2>Opening Hand Ranges</h2>
+        <div class="range-list">
+          <div class="range-row">
+            <div>
+              <p class="suited-range">66+, A2s+, K9s+, QTs+, JTs+</p>
+              <p class="offsuit-range">ATo+, KJo+</p>
+            </div>
+            <strong>UTG</strong>
+          </div>
+
+          <div class="range-row">
+            <div>
+              <p class="suited-range">55+, A2s+, K8s+, Q9s+, J9s+, T9s+</p>
+              <p class="offsuit-range">A9o+, KTo+, QJo</p>
+            </div>
+            <strong>HJ</strong>
+          </div>
+
+          <div class="range-row">
+            <div>
+              <p class="suited-range">44+, A2s+, K5s+, Q8s+, J9s+, T8s+, 97s+</p>
+              <p class="offsuit-range">A9o+, KTo+, QTo+, JTo</p>
+            </div>
+            <strong>CO</strong>
+          </div>
+
+          <div class="range-row">
+            <div>
+              <p class="suited-range">22+, A2s+, K2s+, Q6s+, J7s+, T7s+, 96s+, 86s+, 75s+, 64s+, 54s</p>
+              <p class="offsuit-range">A4o+, K8o+, Q9o+, J9o+, T9o</p>
+            </div>
+            <strong>BTN</strong>
+          </div>
+
+          <div class="range-row">
+            <div>
+              <p class="suited-range">22+, A2s+, K8s+, Q8s+, J9s+, T6s+, 96s+, 86s+, 75s+, 64s+, 53s+</p>
+              <p class="offsuit-range">A4o+, K5o+, Q7o+, J8o+, T9o, 98o, 87o</p>
+            </div>
+            <strong>SB</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
